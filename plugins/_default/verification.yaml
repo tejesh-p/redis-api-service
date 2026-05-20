@@ -1,0 +1,9 @@
+validators:
+  - name: syntax_check
+    command: ["python", "-m", "py_compile", "main.py"]
+    expected_exit: 0
+    timeout_s: 15
+  - name: ruff_check
+    command: ["python", "-m", "ruff", "check", "main.py", "--select", "E,F", "--ignore", "E501"]
+    expected_exit: 0
+    timeout_s: 30
